@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BS Tournament | Python</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    background: linear-gradient(135deg, #0a1b2e, #00203f);
+    font-family: "Inter", sans-serif;
+    color: #d9eaff;
+    margin: 0;
+    min-height: 100vh;
+    padding: 50px 20px 20px 20px;
+    position: relative;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 3rem;
+    color: #7ef3ff;
+    text-shadow: 0 0 10px rgba(126,243,255,0.9);
+    margin-bottom: 50px;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    backdrop-filter: blur(10px);
+    background: rgba(0,255,255,0.05);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 1.1rem;
+  }
+
+  th {
+    font-size: 1.2rem;
+    color: #9efaff;
+    text-shadow: 0 0 8px rgba(158,250,255,0.8);
+    border-bottom: 1px solid rgba(0,255,255,0.3);
+  }
+
+  tr {
+    transition: all 0.5s ease;
+  }
+
+  tr:hover {
+    background: rgba(0,255,255,0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0,255,255,0.3);
+  }
+
+  .icon {
+    margin-right: 10px;
+    color: #00ffff;
+  }
+
+  .top3 {
+    animation: top3Glow 1.5s infinite alternate;
+    color: #ff0033;
+    font-weight: bold;
+  }
+
+  .topHalf {
+    animation: topHalfGlow 2s infinite alternate;
+    color: #00ff00;
+    font-weight: bold;
+  }
+
+  @keyframes top3Glow {
+    0% { text-shadow: 0 0 5px #ff0033, 0 0 10px #ff0033; }
+    50% { text-shadow: 0 0 15px #ff3366, 0 0 25px #ff0033; }
+    100% { text-shadow: 0 0 5px #ff0033, 0 0 10px #ff0033; }
+  }
+
+  @keyframes topHalfGlow {
+    0% { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+    50% { text-shadow: 0 0 10px #33ff66, 0 0 20px #00ff00; }
+    100% { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+  }
+
+  .leaderboard-btn {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background: rgba(0,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #0ff;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .leaderboard-btn:hover {
+    box-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<a href="/app" class="leaderboard-btn"><i class="fa fa-home"></i></a>
+
+<h1>Leaderboard</h1>
+
+<div class="container">
+  <table id="leaderboard">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<script>
+async function fetchLeaderboard() {
+  try {
+    const res = await fetch('/api/leaderboard');
+    const players = await res.json();
+    const tbody = document.querySelector('#leaderboard tbody');
+    tbody.innerHTML = '';
+
+    const half = Math.floor(players.length / 2);
+
+    players.forEach((p,index) => {
+      const tr = document.createElement('tr');
+      if(index < 3 && p.points >= 35) {
+        tr.classList.add('top3');
+      } else if(index < half && p.points >= 35) {
+        tr.classList.add('topHalf');
+      }
+
+      tr.innerHTML = `
+        <td>${index+1}</td>
+        <td><i class="fa ${p.icon} icon"></i>${p.name}</td>
+        <td>${p.points}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+  } catch(e) {
+    console.error("Error fetching leaderboard:", e);
+  }
+}
+
+fetchLeaderboard();
+setInterval(fetchLeaderboard, 15000);
+</script>
+
+</body>
+</html>

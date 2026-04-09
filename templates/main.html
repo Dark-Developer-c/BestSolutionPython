@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BS Tournament | Python</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #0a1b2e, #00203f);
+    font-family: "Inter", sans-serif;
+    color: #d9eaff;
+    margin: 0;
+    min-height: 100vh;
+    padding: 50px 20px 20px 20px;
+    position: relative;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 3rem;
+    color: #7ef3ff;
+    text-shadow: 0 0 10px rgba(126,243,255,0.9);
+    margin-bottom: 50px;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .leaderboard-btn {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background: rgba(0,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #0ff;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .leaderboard-btn:hover {
+    box-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+    transform: scale(1.1);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .task-card {
+    background: rgba(0,255,255,0.05);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: 0.3s;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px rgba(0,255,255,0.2);
+  }
+
+  .task-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(0,255,255,0.5), 0 0 50px rgba(0,255,255,0.3);
+    border-color: rgba(0,255,255,0.6);
+  }
+
+  .task-icon {
+    font-size: 36px;
+    color: #00ffff;
+    flex-shrink: 0;
+  }
+
+  .task-content {
+    flex: 1;
+  }
+
+  .task-title {
+    font-size: 1.7rem;
+    color: #9efaff;
+    text-shadow: 0 0 8px rgba(158,250,255,0.8);
+    font-family: "Space Grotesk", sans-serif;
+    margin-bottom: 8px;
+  }
+
+  .task-desc {
+    font-size: 1.05rem;
+    color: #c7dbff;
+    margin-bottom: 10px;
+  }
+
+  .task-points {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #a97bff;
+    text-shadow: 0 0 8px rgba(169,123,255,0.8);
+  }
+
+  a.task-link {
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<a href="/my_results" class="leaderboard-btn" title="Leaderboard">
+  <i class="fa fa-check"></i>
+</a>
+
+<h1>Экзаменационные задачи</h1>
+
+<div class="container">
+  <a href="/task/1" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#1 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+  <a href="/task/2" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#2 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+  <a href="/task/3" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#3 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+  <a href="/task/4" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#4 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+  <a href="/task/5" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#5 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+  <a href="/task/6" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#6 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+  <a href="/task/7" class="task-link">
+    <div class="task-card">
+      <i class="fa fa-plus-circle task-icon"></i>
+      <div class="task-content">
+        <div class="task-title">#7 Задача</div>
+        <div class="task-desc">Сложность: неизвестно</div>
+        <div class="task-points">Награда: 5 баллов</div>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+</body>
+</html>

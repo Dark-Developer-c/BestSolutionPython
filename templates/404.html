@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 Не найдено</title>
+<style>
+  /* Общие стили */
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, #0f2027 0%, #203a43 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* Контейнер для текста и кнопки */
+  .container {
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 20px rgba(0,255,255,0.5);
+  }
+
+  /* Заголовок */
+  h1 {
+    font-size: 8em;
+    letter-spacing: 10px;
+    color: #00ffff;
+    text-shadow:
+      0 0 10px #00ffff,
+      0 0 20px #00ffff,
+      0 0 30px #00ffff,
+      0 0 40px #00ffff;
+    margin: 0;
+    animation: flicker 1.5s infinite alternate;
+  }
+
+  /* Подзаголовок */
+  p {
+    font-size: 1.5em;
+    margin: 20px 0;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+  }
+
+  /* Кнопка */
+  .btn {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    color: #00ffff;
+    background: transparent;
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    cursor: pointer;
+    text-shadow: 0 0 10px #00ffff;
+    transition: all 0.3s ease;
+  }
+  .btn:hover {
+    background-color: #00ffff;
+    color: #000;
+    box-shadow: 0 0 20px #00ffff;
+  }
+
+  /* Анимация мерцания */
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* Неоновые линии вокруг текста (пульсация) */
+  .neon-line {
+    position: absolute;
+    top: 0; left: 0; right:0; bottom:0;
+    pointer-events: none;
+    background: linear-gradient(270deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+    background-size: 600% 600%;
+    animation: pulse 10s linear infinite;
+    opacity: 0.2;
+    z-index: -1;
+  }
+
+  @keyframes pulse {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+</style>
+</head>
+<body>
+<!-- Неоновые линии для эффекта -->
+<div class="neon-line"></div>
+
+<div class="container">
+  <h1>404</h1>
+  <p>Страница не найдена</p>
+  <button class="btn" onclick="window.location.href='/workspace'">Перейти к рабочему пространству</button>
+</div>
+</body>
+</html>

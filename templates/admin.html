@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Admin — Tournament Control</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<style>
+body {
+    background: linear-gradient(135deg, #0a1b2e, #00203f);
+    color: #d9eaff;
+    font-family: Inter, sans-serif;
+}
+.card {
+    background: rgba(20, 24, 40, 0.7);
+    border: 1px solid rgba(126,243,255,0.25);
+    box-shadow: 0 0 20px rgba(126,243,255,0.15);
+    border-radius: 14px;
+}
+.btn-glow {
+    background: linear-gradient(135deg, #7ef3ff, #caa3ff);
+    border: none;
+    color: #002;
+    font-weight: bold;
+}
+.table thead th {
+    background: rgba(126,243,255,0.15) !important;
+    color: #7ef3ff;
+}
+</style>
+</head>
+<body class="container py-4">
+
+<h1 class="text-center mb-4">Админ панель — Турнир</h1>
+
+<div class="card p-4 mb-4">
+    <h3>Управление турниром</h3>
+    <p id="tournamentStatus">Статус: —</p>
+
+    <div class="d-flex gap-3">
+        <button id="startBtn" class="btn btn-glow">🚀 Старт</button>
+        <button id="stopBtn" class="btn btn-warning">⛔ Стоп</button>
+        <button id="resetBtn" class="btn btn-danger">♻ Сброс</button>
+    </div>
+</div>
+
+<div class="card p-4">
+    <h3>Участники</h3>
+    <table class="table table-dark table-bordered align-middle mt-3">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Готов</th>
+                <th>Время</th>
+                <th>Финиш</th>
+            </tr>
+        </thead>
+        <tbody id="usersTable"></tbody>
+    </table>
+</div>
+
+<script>
+async function loadTournamentStatus() {
+    const res = await fetch("/api/tournament_status");
+    const data = await res.json();
+    document.getElementById("tournamentStatus").innerText =
+        "Статус: " + (data.is_running ? "Идёт" : "Не запущен");
+}
+
+async function loadUsers() {
+    const res = await fetch("/api/admin/tournament_users");
+    const data = await res.json();
+
+    const tbody = document.getElementById("usersTable");
+    tbody.innerHTML = "";
+
+    data.users.forEach(u => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${u.name}</td>
+                <td>${u.ready ? "✅" : "❌"}</td>
+                <td>${u.time_str}</td>
+                <td>${u.finish_time || "-"}</td>
+            </tr>
+        `;
+    });
+}
+
+document.getElementById("startBtn").onclick = async () => {
+    await fetch("/api/start_tournament", {method: "POST"});
+    loadTournamentStatus();
+    loadUsers();
+};
+document.getElementById("stopBtn").onclick = async () => {
+    await fetch("/api/stop_tournament", {method: "POST"});
+    loadTournamentStatus();
+};
+document.getElementById("resetBtn").onclick = async () => {
+    await fetch("/api/reset_tournament", {method: "POST"});
+    loadTournamentStatus();
+    loadUsers();
+};
+
+setInterval(() => {
+    loadTournamentStatus();
+    loadUsers();
+}, 3000);
+
+loadTournamentStatus();
+loadUsers();
+</script>
+
+</body>
+</html>
